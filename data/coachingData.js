@@ -84,7 +84,7 @@ export const CHRONIC_CONDITIONS = [
     desc: "De-escalating continuous cranial-facial muscle tension profiles and resetting sensory filters to raise central pain thresholds."
   },
   {
-    title: "Complex Regional Pain (CRPS)",
+    title: "Complex Regional Pain Syndrome (CRPS)",
     meta: "VASOMOTOR DYSREGULATION",
     desc: "Calming hyper-reactive neuro-immune and local vascular feedbacks using non-threatening sensory retraining and explicit baseline mapping."
   }
