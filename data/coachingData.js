@@ -105,7 +105,6 @@ export const GUIDED_ROUTE_INCLUSIONS = [
   ["Direct messaging", "Ask questions and share how you are doing between sessions."],
   ["A plan that changes with you", "Movement, sleep, stress and daily habits, adjusted as you progress."],
   ["Flare-up guidance", "Help adapting your plan when your pain spikes."],
-  ["Contact with your doctors", "With your permission, so everyone treating you is working together."],
 ];
 
 export const OPTIONAL_EXTRAS = [
