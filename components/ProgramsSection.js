@@ -1,176 +1,149 @@
 import React from 'react';
-import Link from 'next/link';
-import { INCLUSIONS_6_MONTH, INCLUSIONS_4_MONTH } from '../data/coachingData';
+import {
+  CONFIG_LINKS,
+  PAIN_DECODED_PRICE,
+  PAIN_DECODED_INCLUSIONS,
+  GUIDED_ROUTE_INCLUSIONS,
+  OPTIONAL_EXTRAS,
+} from '../data/coachingData';
 
-const CheckIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 text-[var(--color-lime)] mt-0.5">
-    <polyline points="20 6 9 17 4 12"/>
-  </svg>
+const BookingLink = ({ variant, className = '', children }) => (
+  <a
+    href={CONFIG_LINKS.bookingUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`btn ${variant} font-semibold ${className}`}
+  >
+    {children}
+  </a>
+);
+
+const Step = ({ number, title, price, lede, highlighted = false, last = false, children }) => (
+  <li className={`relative sm:pl-[72px] ${last ? '' : 'pb-14 sm:pb-[72px]'}`}>
+    {!last && (
+      <span aria-hidden="true" className="hidden sm:block absolute left-[19px] top-10 bottom-0 w-px bg-line-2" />
+    )}
+    <span
+      aria-hidden="true"
+      className={`mono text-sm font-semibold w-10 h-10 rounded-full border grid place-items-center mb-3.5 sm:mb-0 sm:absolute sm:left-0 sm:top-0 ${
+        highlighted ? 'bg-lime-fill border-lime-fill text-[#0a0a0a]' : 'bg-bg-2 border-line-2 text-heading'
+      }`}
+    >
+      {number}
+    </span>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+      <h3 className="text-[28px] leading-snug font-semibold tracking-tight text-heading">{title}</h3>
+      {price && <span className="mono text-[28px] font-semibold text-heading">{price}</span>}
+    </div>
+    <p className="mt-1.5 max-w-[62ch] leading-relaxed text-text-2">{lede}</p>
+    {children}
+  </li>
+);
+
+const PlanCard = ({ highlighted = false, inclusions, children }) => (
+  <div
+    className={`mt-7 bg-surface border grid grid-cols-1 lg:grid-cols-[5fr_7fr] ${
+      highlighted ? 'border-lime' : 'border-line-2'
+    }`}
+  >
+    <div className="flex flex-col p-6 py-7 sm:p-11 border-b lg:border-b-0 lg:border-r border-line">{children}</div>
+    <ul className="px-6 py-2 sm:px-11 sm:py-5">
+      {inclusions.map(([title, desc]) => (
+        <li key={title} className="py-4 border-b border-line last:border-b-0">
+          <strong className="block font-semibold text-heading">{title}</strong>
+          <span className="text-[15px] leading-relaxed text-text-2">{desc}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
 export default function ProgramsSection() {
   return (
-    <section id="programs" className="bg-[var(--color-bg-2)] border-b border-[var(--color-line)] py-24">
+    <section id="programs" className="scroll-mt-20 md:scroll-mt-10 bg-bg-2 border-b border-line py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="mb-16">
-          <div className="eyebrow mb-4">Coaching Paths</div>
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tighter m-0 text-white">
-            Structured programs for <span className="display">durable change</span>
+        <div className="max-w-[820px] mb-12 md:mb-[72px]">
+          <h2 className="text-4xl md:text-[56px] md:leading-[1.06] font-medium tracking-tighter text-heading text-balance">
+            Your recovery doesn’t run on a calendar. <span className="display">Neither do our plans.</span>
           </h2>
+          <p className="mt-5 text-lg leading-relaxed text-text-2 max-w-[60ch]">
+            Start with a free call. Get a clear picture of your pain. Then continue only for as long as you need.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          
-          {/* TRACK 01: 6-MONTH CLASSIFIED ECOSYSTEM */}
-          <div className="bg-[var(--color-surface)] border border-[var(--color-lime)] p-8 md:p-12 relative flex flex-col justify-between min-h-[720px]">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--color-lime)] text-[#0a0a0a] mono text-[10px] font-bold tracking-widest px-4 py-1 rounded-full whitespace-nowrap">
-              RECOMMENDED TIMELINE · $100 INTRODUCTORY DISCOUNT
-            </div>
-            <div>
-              <div className="flex justify-between items-start border-b border-[var(--color-line)] pb-6 mb-6">
-                <div>
-                  <span className="tag text-[9px] mb-2">MODULE A</span>
-                  <h3 className="text-2xl font-bold tracking-tight m-0 text-white">6-Month Coaching Track</h3>
-                </div>
-                <div className="text-right">
-                  <div className="flex items-center gap-2 justify-end">
-                    <span className="mono text-sm text-white/40 line-through font-medium">$450</span>
-                    <span className="mono text-3xl font-bold text-[var(--color-lime)]">$350</span>
-                  </div>
-                  <span className="mono text-[10px] text-[var(--color-text-3)] block uppercase mt-1">Enrollment Base Fee</span>
-                </div>
-              </div>
-              
-              {/* Progress map timeline module */}
-              <div className="mb-8 pt-2">
-                <div className="mono text-[10px] text-[var(--color-text-3)] uppercase tracking-wider mb-4">Subscription Progress Map & Pricing Model</div>
-                <div className="relative flex justify-between items-center w-full mb-4">
-                  <div className="absolute left-0 right-0 h-[1px] bg-[var(--color-line-2)] z-0" />
-                  <div className="z-10 bg-[var(--color-surface)] pr-3 flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[var(--color-lime)] shadow-[0_0_10px_var(--color-lime)]" />
-                    <span className="mono text-xs text-white font-semibold">Month 1: Onboarding ($350)</span>
-                  </div>
-                  <div className="z-10 bg-[var(--color-surface)] pl-3 flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[var(--color-line-2)]" />
-                    <span className="mono text-xs text-white/70 font-semibold">Months 2-6: Support ($180/mo)</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-xs mono pt-1 border-b border-[var(--color-line)] pb-4 mb-4">
-                  <div className="text-white font-medium leading-relaxed">
-                    → Initial complete baseline mapping
-                  </div>
-                  <div className="text-white font-medium text-right leading-relaxed">
-                    → 5 subsequent automated recurring monthly tracking sessions
-                  </div>
-                </div>
-                <div className="p-3.5 bg-[#07070a]/60 border border-[var(--color-line)] flex justify-between items-center">
-                  <span className="mono text-[11px] text-[var(--color-text-2)] font-medium">TOTAL PROTOCOL INVESTMENT:</span>
-                  <div className="flex items-center gap-2">
-                    <span className="mono text-xs text-white/40 line-through">$1350</span>
-                    <span className="mono text-lg font-bold text-[var(--color-lime)]">$1250 Aggregate</span>
-                  </div>
-                </div>
-              </div>
+        <ol>
+          <Step
+            number="1"
+            title="Pre-assessment call"
+            price="Free"
+            lede="Tell Dr. Ahmed what you are living with and what you have already tried. You will both find out whether this approach suits you, with no obligation to continue."
+          >
+            <BookingLink variant="btn-ghost" className="mt-6 w-full sm:w-auto">Book the free call</BookingLink>
+          </Step>
 
-              <p className="text-[var(--color-text-2)] text-sm leading-relaxed mb-8">
-                Embark on a structured, six-month journey designed to transform your daily habits, improve your well-being, and sustain long-term lifestyle goals. This program combines intensive onboarding with consistent support to stabilize neuro-immune baselines.
+          <Step
+            number="2"
+            title="Pain Decoded Session"
+            highlighted
+            lede="A deep assessment that explains your pain in plain language. Everything is yours to keep, whether or not you continue with coaching."
+          >
+            <PlanCard highlighted inclusions={PAIN_DECODED_INCLUSIONS}>
+              <div className="mono text-7xl leading-none font-semibold tracking-tighter text-lime">{PAIN_DECODED_PRICE}</div>
+              <p className="mt-2.5 text-[15px] text-text-2">One fixed fee, paid once</p>
+              <p className="mt-7 mb-8 text-[17px] leading-normal text-heading">
+                Two hours with a doctor who has lived it.
               </p>
-              <div className="mono text-[11px] text-[var(--color-text-3)] uppercase tracking-wider mb-4">Track Inclusions:</div>
-              <ul className="space-y-4 text-sm text-[var(--color-text-2)] list-none p-0 m-0 mb-10">
-                {INCLUSIONS_6_MONTH.map(([title, desc]) => (
-                  <li key={title} className="flex gap-3 items-start">
-                    <CheckIcon />
-                    <div><strong className="text-white font-medium">{title}:</strong> {desc}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <Link href="/subscribe?plan=6-month" className="btn btn-lime w-full font-bold py-4 text-center block no-underline tracking-wide">
-                Subscribe to 6-Month Coaching Track
-              </Link>
-            </div>
-          </div>
+              <BookingLink variant="btn-lime" className="mt-auto">Book your Pain Decoded Session</BookingLink>
+              <p className="mt-3 text-sm text-center text-text-2">Booking starts with your free pre-assessment call.</p>
+            </PlanCard>
+          </Step>
 
-          {/* TRACK 02: 4-MONTH CLASSIFIED ECOSYSTEM */}
-          <div className="bg-[var(--color-surface)] border border-[var(--color-line)] p-8 md:p-12 flex flex-col justify-between min-h-[720px]">
-            <div>
-              <div className="flex justify-between items-start border-b border-[var(--color-line)] pb-6 mb-6">
-                <div>
-                  <span className="tag text-[9px] mb-2">MODULE B</span>
-                  <h3 className="text-2xl font-bold tracking-tight m-0 text-white">4-Month Coaching Track</h3>
-                </div>
-                <div className="text-right">
-                  <span className="mono text-3xl font-bold text-white">$450</span>
-                  <span className="mono text-[10px] text-[var(--color-text-3)] block uppercase mt-1">Enrollment Base Fee</span>
-                </div>
-              </div>
-
-              {/* Progress map timeline module */}
-              <div className="mb-8 pt-2">
-                <div className="mono text-[10px] text-[var(--color-text-3)] uppercase tracking-wider mb-4">Subscription Progress Map & Pricing Model</div>
-                <div className="relative flex justify-between items-center w-full mb-4">
-                  <div className="absolute left-0 right-0 h-[1px] bg-[var(--color-line-2)] z-0" />
-                  <div className="z-10 bg-[var(--color-surface)] pr-3 flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
-                    <span className="mono text-xs text-white font-semibold">Month 1: Onboarding ($450)</span>
-                  </div>
-                  <div className="z-10 bg-[var(--color-surface)] pl-3 flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[var(--color-line-2)]" />
-                    <span className="mono text-xs text-white/70 font-semibold">Months 2-4: Support ($150/mo)</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-xs mono pt-1 border-b border-[var(--color-line)] pb-4 mb-4">
-                  <div className="text-white font-medium leading-relaxed">
-                    → Targeted path strategy alignment
-                  </div>
-                  <div className="text-white font-medium text-right leading-relaxed">
-                    → 3 subsequent automated recurring monthly tracking sessions
-                  </div>
-                </div>
-                <div className="p-3.5 bg-[#07070a]/40 border border-[var(--color-line)] flex justify-between items-center">
-                  <span className="mono text-[11px] text-[var(--color-text-2)] font-medium">TOTAL PROTOCOL INVESTMENT:</span>
-                  <span className="mono text-base font-bold text-white">$900 Aggregate over 4 Months</span>
-                </div>
-              </div>
-
-              <p className="text-[var(--color-text-2)] text-sm leading-relaxed mb-8">
-                Embark on a structured, four-month journey designed to transform your daily habits, improve your well-being, and sustain long-term lifestyle goals. This track builds robust structural foundational shifts.
+          <Step
+            number="3"
+            title="Guided Coaching Route"
+            last
+            lede="One-to-one coaching with Dr. Ahmed, shaped around you and continued only for as long as you need it."
+          >
+            <PlanCard inclusions={GUIDED_ROUTE_INCLUSIONS}>
+              <p className="text-[34px] leading-tight font-semibold tracking-tight text-heading">Priced around you</p>
+              <p className="mt-7 text-[17px] leading-normal text-heading">
+                No two people need the same support, so you get a personal quote after your Pain Decoded Session.
               </p>
-              <div className="mono text-[11px] text-[var(--color-text-3)] uppercase tracking-wider mb-4">Track Inclusions:</div>
-              <ul className="space-y-4 text-sm text-[var(--color-text-2)] list-none p-0 m-0 mb-10">
-                {INCLUSIONS_4_MONTH.map(([title, desc]) => (
-                  <li key={title} className="flex gap-3 items-start">
-                    <CheckIcon />
-                    <div><strong className="text-white font-medium">{title}:</strong> {desc}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <Link href="/subscribe?plan=4-month" className="btn btn-ghost w-full font-bold py-4 text-center block no-underline tracking-wide">
-                Subscribe to 4-Month Coaching Track
-              </Link>
-            </div>
-          </div>
+              <p className="mt-3.5 mb-8 text-[15px] leading-relaxed text-text-2">
+                You will know the full cost before you decide.
+              </p>
+              <BookingLink variant="btn-ghost" className="mt-auto">Start with the free call</BookingLink>
+            </PlanCard>
+          </Step>
+        </ol>
 
+        <div className="mt-16 md:mt-[88px] pt-14 border-t border-line-2 grid grid-cols-1 lg:grid-cols-[4fr_8fr] gap-10 lg:gap-12">
+          <div>
+            <h3 className="text-[28px] leading-tight font-semibold tracking-tight text-heading">Extra help when you need it</h3>
+            <p className="mt-2.5 leading-relaxed text-text-2">
+              Add these to your Guided Coaching Route, or ask about them on your free call.
+            </p>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+            {OPTIONAL_EXTRAS.map(([title, desc]) => (
+              <li key={title}>
+                <strong className="block text-[17px] font-semibold text-heading">{title}</strong>
+                <p className="mt-1 text-[15px] leading-relaxed text-text-2">{desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Dynamic Architectural Policy Cards */}
-        <div className="mt-12 p-6 bg-[var(--color-bg)] border border-[var(--color-line)] grid grid-cols-1 md:grid-cols-3 gap-6 mono text-[11px] text-[var(--color-text-3)] leading-relaxed">
-          <div>
-            <span className="text-[var(--color-lime)] font-semibold block mb-1">§ BILLING MATRIX</span>
-            The initial investment fee is authorized upon enrollment. Future recurring statements process automatically on the corresponding calendar date of each cycle track.
-          </div>
-          <div>
-            <span className="text-[var(--color-lime)] font-semibold block mb-1">§ CALENDAR ALLOCATION</span>
-            All collaborative sessions require advance scheduling allocations. Reserved windows are bounded to protect clinical resource pacing and maintain client behavioral consistency.
-          </div>
-          <div>
-            <span className="text-[var(--color-lime)] font-semibold block mb-1">§ CANCELLATION MATRIX</span>
-            Clients hold complete tracking autonomy. Subscriptions can be terminated at any choice boundary. Written notification must drop 5 business days prior to your next statement date to prevent automated billing.
-          </div>
+        <div className="mt-16 md:mt-[88px] p-6 py-7 sm:p-12 bg-surface border border-line flex flex-wrap items-center justify-between gap-7">
+          <p className="max-w-[24ch] text-[28px] leading-tight font-medium tracking-tight text-heading">
+            Not sure where you fit? That is what the free call is for.
+          </p>
+          <BookingLink variant="btn-lime" className="w-full sm:w-auto">Book the free call</BookingLink>
         </div>
+        <p className="mt-6 max-w-[80ch] text-sm leading-relaxed text-text-2">
+          Coaching supports your medical care and does not replace it. Results differ from person to person, and no
+          specific outcome is guaranteed.
+        </p>
       </div>
     </section>
   );
