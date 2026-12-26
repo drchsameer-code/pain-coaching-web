@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     default: "Chronic Pain Free // Lifestyle Medicine & Pain Coaching",
     template: "%s | Chronic Pain Free"
   },
-  description: "Evidence-based somatic, metabolic, and neuroplastic lifestyle coaching tracks engineered by Dr. Ahmed to help you dismantle chronic pain loops and reclaim functional freedom.",
-  keywords: ["chronic pain coaching", "lifestyle medicine", "neuroplastic recovery", "fibromyalgia relief", "chronic pelvic pain management", "cervicogenic headache relief", "Dr. Ahmed pain coach"],
+  description: "Evidence-based somatic, metabolic, and neuroplastic lifestyle coaching by Dr. Ahmed to help you dismantle chronic pain loops and reclaim functional freedom.",
+  keywords: ["chronic pain coaching", "lifestyle medicine", "neuroplastic recovery", "chronic pelvic pain management", "cervicogenic headache relief", "Dr. Ahmed pain coach"],
   authors: [{ name: "Dr. Ahmed" }],
   creator: "Dr. Ahmed",
   metadataBase: new URL("https://www.chronicpainfree.com"),
@@ -54,9 +54,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Applies the saved theme before first paint; dark is the default */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}',
+          }}
+        />
+      </head>
       <body
-        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#07070a] text-[#f4f4f8] antialiased min-h-screen flex flex-col`}
+        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-bg text-text antialiased min-h-screen flex flex-col`}
       >
         {/* Persisted Sticky Header across all routes */}
         <Navbar />

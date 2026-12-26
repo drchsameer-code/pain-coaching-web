@@ -31,7 +31,7 @@ export default function ContactForm() {
     <section id="contact" className="max-w-3xl mx-auto px-6 py-24">
       <div className="text-center mb-12">
         <div className="mono text-[11px] text-[var(--color-text-3)] uppercase tracking-wider mb-2">§ INITIAL TRIAGE</div>
-        <h2 className="text-4xl font-normal tracking-tight m-0 text-white">Initiate your intake review</h2>
+        <h2 className="text-4xl font-normal tracking-tight m-0 text-heading">Initiate your intake review</h2>
         <p className="text-sm text-[var(--color-text-2)] mt-3">Provide your system history indicators below to isolate your primary biological bottlenecks.</p>
       </div>
 
@@ -40,7 +40,7 @@ export default function ContactForm() {
           <div className="w-12 h-12 rounded-full bg-[var(--color-lime)]/10 text-[var(--color-lime)] flex items-center justify-center mx-auto mb-4">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h3 className="text-xl font-bold tracking-tight m-0 mb-2 text-white">Case file compiled successfully</h3>
+          <h3 className="text-xl font-bold tracking-tight m-0 mb-2 text-heading">Case file compiled successfully</h3>
           <p className="text-sm text-[var(--color-text-2)] m-0">Your systemic data has cleared encryption. Expect response coordination parameters within 24 business hours.</p>
         </div>
       ) : (
@@ -55,7 +55,7 @@ export default function ContactForm() {
           </div>
           <div>
             <label className="mono text-[11px] text-[var(--color-text-2)] uppercase tracking-widest block mb-1">Primary Diagnosis</label>
-            <input type="text" name="diagnosis" placeholder="e.g. Fibromyalgia, chronic regional pain syndrome, low back pain, chronic pelvic pain,..." value={formData.diagnosis} onChange={handleChange} className="field-input"/>
+            <input type="text" name="diagnosis" placeholder="e.g. Chronic regional pain syndrome, low back pain, chronic pelvic pain,..." value={formData.diagnosis} onChange={handleChange} className="field-input"/>
           </div>
           <div>
             <label className="mono text-[11px] text-[var(--color-text-2)] uppercase tracking-widest block mb-1">Somatic History / Backstory</label>
