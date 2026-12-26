@@ -84,7 +84,7 @@ export const CHRONIC_CONDITIONS = [
     desc: "De-escalating continuous cranial-facial muscle tension profiles and resetting sensory filters to raise central pain thresholds."
   },
   {
-    title: "Complex Regional Pain (CRPS)",
+    title: "Complex Regional Pain Syndrome (CRPS)",
     meta: "VASOMOTOR DYSREGULATION",
     desc: "Calming hyper-reactive neuro-immune and local vascular feedbacks using non-threatening sensory retraining and explicit baseline mapping."
   }
@@ -105,13 +105,6 @@ export const GUIDED_ROUTE_INCLUSIONS = [
   ["Direct messaging", "Ask questions and share how you are doing between sessions."],
   ["A plan that changes with you", "Movement, sleep, stress and daily habits, adjusted as you progress."],
   ["Flare-up guidance", "Help adapting your plan when your pain spikes."],
-];
-
-export const OPTIONAL_EXTRAS = [
-  ["Flare SOS", "A call within 24 hours and a 7-day plan to get you through a bad flare. Not for medical emergencies."],
-  ["Event plan", "Prepare for a wedding, Hajj or Umrah, a long flight or your return to work."],
-  ["Family session", "Help the people close to you understand your pain and support you well."],
-  ["Survivors’ Circle", "A small group of 8 to 10 people, led by a doctor who has lived with chronic pain."],
 ];
 
 export const CONFIG_LINKS = {
