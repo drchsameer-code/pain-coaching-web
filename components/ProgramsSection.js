@@ -4,7 +4,6 @@ import {
   PAIN_DECODED_PRICE,
   PAIN_DECODED_INCLUSIONS,
   GUIDED_ROUTE_INCLUSIONS,
-  OPTIONAL_EXTRAS,
 } from '../data/coachingData';
 
 const BookingLink = ({ variant, className = '', children }) => (
@@ -116,23 +115,6 @@ export default function ProgramsSection() {
             </PlanCard>
           </Step>
         </ol>
-
-        <div className="mt-16 md:mt-[88px] pt-14 border-t border-line-2 grid grid-cols-1 lg:grid-cols-[4fr_8fr] gap-10 lg:gap-12">
-          <div>
-            <h3 className="text-[28px] leading-tight font-semibold tracking-tight text-heading">Extra help when you need it</h3>
-            <p className="mt-2.5 leading-relaxed text-text-2">
-              Add these to your Guided Coaching Route, or ask about them on your free call.
-            </p>
-          </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-            {OPTIONAL_EXTRAS.map(([title, desc]) => (
-              <li key={title}>
-                <strong className="block text-[17px] font-semibold text-heading">{title}</strong>
-                <p className="mt-1 text-[15px] leading-relaxed text-text-2">{desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
 
         <div className="mt-16 md:mt-[88px] p-6 py-7 sm:p-12 bg-surface border border-line flex flex-wrap items-center justify-between gap-7">
           <p className="max-w-[24ch] text-[28px] leading-tight font-medium tracking-tight text-heading">

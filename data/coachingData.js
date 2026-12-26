@@ -107,13 +107,6 @@ export const GUIDED_ROUTE_INCLUSIONS = [
   ["Flare-up guidance", "Help adapting your plan when your pain spikes."],
 ];
 
-export const OPTIONAL_EXTRAS = [
-  ["Flare SOS", "A call within 24 hours and a 7-day plan to get you through a bad flare. Not for medical emergencies."],
-  ["Event plan", "Prepare for a wedding, Hajj or Umrah, a long flight or your return to work."],
-  ["Family session", "Help the people close to you understand your pain and support you well."],
-  ["Survivors’ Circle", "A small group of 8 to 10 people, led by a doctor who has lived with chronic pain."],
-];
-
 export const CONFIG_LINKS = {
 
   bookingUrl: "https://calendar.app.google/5yhEMTsryFFdbggz7",
