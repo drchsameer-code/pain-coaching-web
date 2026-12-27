@@ -97,7 +97,6 @@ export const PAIN_DECODED_INCLUSIONS = [
   ["Your pain map", "One page showing what is likely keeping your pain going."],
   ["Flare-up plan", "What to do on a bad day, written down before you need it."],
   ["Personal video from Dr. Ahmed", "Your case explained in plain language, to rewatch or share."],
-  ["Summary letter for your doctor", "So you don’t have to tell your whole story again."],
 ];
 
 export const GUIDED_ROUTE_INCLUSIONS = [
